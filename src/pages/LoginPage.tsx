@@ -100,7 +100,7 @@ export function LoginPage() {
               Войдите, чтобы открыть свои деревни и проверить дела в домах.
             </p>
 
-            <form className="space-y-4" onSubmit={onSubmit} noValidate={false}>
+            <form className="space-y-4" onSubmit={onSubmit}>
               <div>
                 <label
                   htmlFor="email"
