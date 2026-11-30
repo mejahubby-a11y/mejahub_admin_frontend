@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios'
 import { describe, expect, it, vi } from 'vitest'
-import { api, errorDetail, handleUnauthorized, SESSION_EXPIRED_EVENT } from '@/lib/api'
+import { api, errorDetail, handleUnauthorized, httpStatus, SESSION_EXPIRED_EVENT } from '@/lib/api'
 import { mockApi } from '@/test/utils'
 
 function onExpired() {
@@ -88,5 +88,14 @@ describe('errorDetail', () => {
     expect(errorDetail(withDetail, 'fallback')).toBe('Email already registered')
     expect(errorDetail(withList, 'fallback')).toBe('fallback')
     expect(errorDetail(new Error('boom'), 'fallback')).toBe('fallback')
+  })
+})
+
+describe('httpStatus', () => {
+  it('reads the response status of axios errors only', () => {
+    const notFound = new AxiosError('x', '404', undefined, null, { status: 404 } as never)
+    expect(httpStatus(notFound)).toBe(404)
+    expect(httpStatus(new AxiosError('Network Error'))).toBeUndefined()
+    expect(httpStatus(new Error('boom'))).toBeUndefined()
   })
 })
