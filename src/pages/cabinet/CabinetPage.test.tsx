@@ -18,7 +18,7 @@ describe('cabinet and guards', () => {
     mockApi({ 'GET /api/v1/auth/me': [200, USER] })
     renderRoute('/')
     expect(screen.getByRole('status')).toHaveTextContent('Загрузка')
-    expect(await screen.findByRole('heading', { name: 'Мои деревни' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /Ваши деревни/ })).toBeInTheDocument()
   })
 
   it('shows a server error instead of bouncing to login', async () => {
@@ -36,7 +36,7 @@ describe('cabinet and guards', () => {
 
     expect(await screen.findByText('Денис Гришанков')).toBeInTheDocument()
     expect(screen.getByText('ДГ')).toBeInTheDocument()
-    expect(screen.getByText('Здесь пока пусто')).toBeInTheDocument()
+    expect(await screen.findByText('Здесь пока пусто')).toBeInTheDocument()
 
     await userEvent.setup().click(screen.getByRole('button', { name: 'Выйти' }))
 
@@ -54,14 +54,14 @@ describe('cabinet and guards', () => {
   it('sends a signed-in user away from /login', async () => {
     mockApi({ 'GET /api/v1/auth/me': [200, USER] })
     const { router } = renderRoute('/login')
-    expect(await screen.findByRole('heading', { name: 'Мои деревни' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /Ваши деревни/ })).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/')
   })
 
   it('goes back to login when the API reports an expired session', async () => {
     mockApi({ 'GET /api/v1/auth/me': [200, USER] })
     const { router } = renderRoute('/')
-    await screen.findByRole('heading', { name: 'Мои деревни' })
+    await screen.findByRole('heading', { name: /Ваши деревни/ })
 
     act(() => {
       window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT))

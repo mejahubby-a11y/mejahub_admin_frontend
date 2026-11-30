@@ -35,6 +35,26 @@ export interface VillageDraft {
 
 export const VILLAGES_KEY = ['villages'] as const
 
+export function useVillages() {
+  return useQuery({
+    queryKey: VILLAGES_KEY,
+    queryFn: async (): Promise<Village[]> => {
+      const { data } = await api.get<{ villages: Village[] }>('/api/v1/villages')
+      return data.villages
+    },
+  })
+}
+
+export function useVillageHouses(villageId: string) {
+  return useQuery({
+    queryKey: [...VILLAGES_KEY, villageId, 'houses'],
+    queryFn: async (): Promise<House[]> => {
+      const { data } = await api.get<{ houses: House[] }>(`/api/v1/villages/${villageId}/houses`)
+      return data.houses
+    },
+  })
+}
+
 export function useHouseCatalog(type: BusinessType | null) {
   return useQuery({
     queryKey: ['houses', 'catalog', type],
