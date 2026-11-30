@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+/* Forest Village Studio — same tokens as the Stitch screens (vault: Projects/mejahub/APP-SCREENS.md). */
+@theme {
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-heading: 'Rubik', 'Manrope', system-ui, sans-serif;
+
+  --color-forest: #2f7d32;
+  --color-forest-hover: #256728;
+  --color-forest-deep: #1b4332;
+  --color-forest-dark: #133024;
+  --color-meadow: #dcefd2;
+  --color-cream: #fff9ee;
+  --color-cream-light: #fffcf7;
+  --color-cream-dark: #f4ece0;
+  --color-hairline: #cfe2c9;
+  --color-terracotta: #c2412d;
+  --color-terracotta-soft: #ffdad6;
+}
+
+@layer base {
+  body {
+    @apply bg-cream font-sans text-gray-800 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+}
