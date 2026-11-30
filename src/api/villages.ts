@@ -45,6 +45,16 @@ export function useVillages() {
   })
 }
 
+export function useVillage(villageId: string) {
+  return useQuery({
+    queryKey: [...VILLAGES_KEY, villageId],
+    queryFn: async (): Promise<Village> => {
+      const { data } = await api.get<Village>(`/api/v1/villages/${villageId}`)
+      return data
+    },
+  })
+}
+
 export function useVillageHouses(villageId: string) {
   return useQuery({
     queryKey: [...VILLAGES_KEY, villageId, 'houses'],
@@ -66,6 +76,20 @@ export function useHouseCatalog(type: BusinessType | null) {
       })
       return data.houses
     },
+  })
+}
+
+/** Owner only: replaces the set of enabled houses of a village. */
+export function useSaveHouses(villageId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (keys: string[]): Promise<House[]> => {
+      const { data } = await api.put<{ houses: House[] }>(`/api/v1/villages/${villageId}/houses`, {
+        houses: keys,
+      })
+      return data.houses
+    },
+    onSuccess: (houses) => queryClient.setQueryData([...VILLAGES_KEY, villageId, 'houses'], houses),
   })
 }
 

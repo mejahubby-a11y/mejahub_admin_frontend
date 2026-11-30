@@ -53,3 +53,8 @@ export function errorDetail(error: unknown, fallback: string): string {
   }
   return fallback
 }
+
+/** HTTP status of a failed request, or undefined for network errors and non-axios errors. */
+export function httpStatus(error: unknown): number | undefined {
+  return axios.isAxiosError(error) ? error.response?.status : undefined
+}
