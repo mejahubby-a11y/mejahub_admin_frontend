@@ -16,7 +16,13 @@ export type Reply = [status: number, data?: unknown] | 'network-error'
 export type Handler = Reply | ((config: InternalAxiosRequestConfig) => Reply | Promise<Reply>)
 
 /** Replace axios transport: keys are "METHOD /path" (e.g. "GET /api/v1/auth/me"). */
-export function mockApi(handlers: Record<string, Handler>) {
+/** Requests most screens make; a test's own handlers override these. */
+const DEFAULT_HANDLERS: Record<string, Handler> = {
+  'GET /api/v1/villages': [200, { villages: [] }],
+}
+
+export function mockApi(ownHandlers: Record<string, Handler>) {
+  const handlers = { ...DEFAULT_HANDLERS, ...ownHandlers }
   const calls: string[] = []
   const adapter = vi.fn(async (config: InternalAxiosRequestConfig): Promise<AxiosResponse> => {
     const key = `${config.method?.toUpperCase()} ${config.url}`
