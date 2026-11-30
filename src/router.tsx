@@ -3,6 +3,7 @@ import { GuestOnly, RequireAuth } from '@/components/guards'
 import { HomePage } from '@/pages/HomePage'
 import { LoginPage } from '@/pages/LoginPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { OnboardingPage } from '@/pages/onboarding/OnboardingPage'
 
 export const routes: RouteObject[] = [
   {
@@ -18,6 +19,14 @@ export const routes: RouteObject[] = [
     element: (
       <RequireAuth>
         <HomePage />
+      </RequireAuth>
+    ),
+  },
+  {
+    path: '/onboarding',
+    element: (
+      <RequireAuth>
+        <OnboardingPage />
       </RequireAuth>
     ),
   },

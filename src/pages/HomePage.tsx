@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useLogout } from '@/api/auth'
 import { Logo } from '@/components/Logo'
 import { useCurrentUser } from '@/lib/currentUser'
@@ -32,8 +32,19 @@ export function HomePage() {
 
       <main className="mx-auto max-w-5xl px-6 py-10">
         <h1 className="mb-6 text-3xl font-bold tracking-tight text-forest-deep">Мои деревни</h1>
-        <EmptyState art={art.meadow} title="Здесь пока пусто">
-          Скоро здесь можно будет построить первую деревню — выбрать тип бизнеса и нужные дома.
+        <EmptyState
+          art={art.meadow}
+          title="Здесь пока пусто"
+          action={
+            <Link
+              to="/onboarding"
+              className="rounded-xl bg-forest px-5 py-3 font-semibold text-white shadow-sm hover:bg-forest-hover"
+            >
+              Построить первую деревню
+            </Link>
+          }
+        >
+          Деревня — это ваш бизнес. Выберите тип, и нужные дома появятся сразу.
         </EmptyState>
       </main>
     </div>
