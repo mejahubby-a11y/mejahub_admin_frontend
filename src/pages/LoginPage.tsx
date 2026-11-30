@@ -4,7 +4,7 @@ import axios from 'axios'
 import { useLogin } from '@/api/auth'
 import { AuthFooter } from '@/components/AuthFooter'
 import { Logo } from '@/components/Logo'
-import heroArt from '@/assets/art/hero.webp'
+import { art, Button, Card, Field } from '@/components/ui'
 
 const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'https://mejahub.by'
 
@@ -42,7 +42,7 @@ export function LoginPage() {
     <div className="flex min-h-screen w-full flex-col lg:flex-row">
       <section className="relative flex min-h-[320px] w-full flex-col justify-between overflow-hidden bg-forest-deep p-8 lg:min-h-screen lg:w-[55%] lg:p-12">
         <img
-          src={heroArt}
+          src={art.hero}
           alt=""
           className="pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
         />
@@ -91,7 +91,7 @@ export function LoginPage() {
         </header>
 
         <main className="mx-auto my-auto w-full max-w-md">
-          <div className="relative rounded-2xl border border-hairline bg-white p-7 shadow-sm sm:p-9">
+          <Card className="relative p-7 sm:p-9">
             <div className="absolute top-0 right-6 left-6 h-1 rounded-b-sm bg-forest" />
             <h1 className="mb-2 pt-1 text-2xl font-bold tracking-tight text-forest-deep sm:text-3xl">
               С возвращением
@@ -101,60 +101,41 @@ export function LoginPage() {
             </p>
 
             <form className="space-y-4" onSubmit={onSubmit}>
-              <div>
-                <label
-                  htmlFor="email"
-                  className="mb-1.5 block text-xs font-bold tracking-wider text-gray-700 uppercase"
-                >
-                  Электронная почта
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full rounded-xl border border-gray-300 bg-cream-light px-4 py-2.5 text-sm text-gray-900 transition outline-none placeholder:text-gray-400 focus:border-forest focus:ring-2 focus:ring-forest/20"
-                />
-              </div>
-
-              <div>
-                <div className="mb-1.5 flex items-center justify-between">
-                  <label
-                    htmlFor="password"
-                    className="block text-xs font-bold tracking-wider text-gray-700 uppercase"
-                  >
-                    Пароль
-                  </label>
+              <Field
+                label="Электронная почта"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="you@example.com"
+              />
+              <Field
+                label="Пароль"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                aside={
                   <Link
                     to="/forgot"
                     className="text-xs font-semibold text-forest hover:text-forest-hover"
                   >
                     Забыли пароль?
                   </Link>
-                </div>
-                <div className="relative">
-                  <input
-                    id="password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    required
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    className="w-full rounded-xl border border-gray-300 bg-cream-light px-4 py-2.5 pr-24 text-sm text-gray-900 transition outline-none focus:border-forest focus:ring-2 focus:ring-forest/20"
-                  />
+                }
+                trailing={
                   <button
                     type="button"
                     onClick={() => setShowPassword((shown) => !shown)}
                     aria-pressed={showPassword}
-                    className="absolute inset-y-0 right-0 px-3.5 text-xs font-semibold text-gray-500 hover:text-forest"
+                    className="h-full px-3.5 text-xs font-semibold text-gray-500 hover:text-forest"
                   >
                     {showPassword ? 'Скрыть' : 'Показать'}
                   </button>
-                </div>
-              </div>
+                }
+              />
 
               {login.isError && (
                 <p
@@ -165,13 +146,9 @@ export function LoginPage() {
                 </p>
               )}
 
-              <button
-                type="submit"
-                disabled={login.isPending}
-                className="w-full rounded-xl bg-forest py-3 font-semibold text-white shadow-sm transition hover:bg-forest-hover disabled:cursor-wait disabled:opacity-70"
-              >
+              <Button type="submit" size="lg" block loading={login.isPending}>
                 {login.isPending ? 'Входим…' : 'Войти'}
-              </button>
+              </Button>
             </form>
 
             <p className="mt-6 text-center text-sm text-gray-600">
@@ -180,7 +157,7 @@ export function LoginPage() {
                 Построить первую
               </Link>
             </p>
-          </div>
+          </Card>
           <p className="mt-4 text-center text-xs text-gray-500">
             Данные каждой деревни видны только её людям
           </p>
