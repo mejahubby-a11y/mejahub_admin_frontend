@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router-dom'
 import { GuestOnly, RequireAuth } from '@/components/guards'
-import { AdminHomePage } from '@/pages/AdminHomePage'
+import { AdminShell } from '@/pages/admin/AdminShell'
+import { BusinessesPage } from '@/pages/admin/BusinessesPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
@@ -17,7 +18,9 @@ export const routes: RouteObject[] = [
     path: '/',
     element: (
       <RequireAuth>
-        <AdminHomePage />
+        <AdminShell>
+          <BusinessesPage />
+        </AdminShell>
       </RequireAuth>
     ),
   },
