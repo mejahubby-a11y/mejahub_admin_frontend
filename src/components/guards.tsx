@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Navigate, useLocation } from 'react-router-dom'
 import { ME_KEY, useMe } from '@/api/auth'
 import { SESSION_EXPIRED_EVENT } from '@/lib/api'
+import { returnPath } from '@/lib/returnPath'
 import { CurrentUserContext } from '@/lib/currentUser'
 
 function FullPageLoader() {
@@ -46,7 +47,9 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 
 export function GuestOnly({ children }: { children: ReactNode }) {
   const { data: user, isPending } = useMe()
+  const location = useLocation()
   if (isPending) return <FullPageLoader />
-  if (user) return <Navigate to="/" replace />
+  // Same target as the login form, so the two redirects never race each other.
+  if (user) return <Navigate to={returnPath(location.state)} replace />
   return <>{children}</>
 }

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Badge, businessArt, Card, houseArt } from '@/components/ui'
+import { Chip, businessArt, Card, houseArt } from '@/components/ui'
 import { plural } from '@/lib/plural'
 import { businessTypeOption } from '@/pages/onboarding/businessTypes'
 import { useVillageOutlet } from './villageOutlet'
@@ -29,7 +29,7 @@ export function VillageOverview() {
           className="absolute inset-y-0 right-0 hidden h-full w-80 object-cover opacity-40 [mask-image:linear-gradient(to_left,black,transparent)] sm:block"
         />
         <div className="relative">
-          <Badge>{ROLE_LABEL[village.role]}</Badge>
+          <Chip>{ROLE_LABEL[village.role]}</Chip>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-forest-deep">
             {village.name}
           </h1>
@@ -57,9 +57,9 @@ export function VillageOverview() {
         <section>
           <h2 className="mb-4 flex items-center gap-2 text-2xl font-bold text-forest-deep">
             Дома деревни
-            <Badge tone="neutral">
+            <Chip tone="gold">
               {houses.length} {plural(houses.length, ['дом', 'дома', 'домов'])}
-            </Badge>
+            </Chip>
           </h2>
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {houses.map((house) => (

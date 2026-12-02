@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { Badge, businessArt, Card, Field, type BusinessType } from '@/components/ui'
+import { Chip, businessArt, Card, Field, type BusinessType } from '@/components/ui'
 import { BUSINESS_TYPES } from './businessTypes'
 
 export const NAME_MAX = 80
@@ -24,7 +24,7 @@ export function VillageStep({
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <section>
-        <Badge>Шаг 2 из 3</Badge>
+        <Chip>Шаг 2 из 3</Chip>
         <h1 className="mt-3 mb-3 text-4xl font-bold tracking-tight text-forest-deep">
           Какая у вас деревня?
         </h1>
@@ -106,9 +106,9 @@ export function VillageStep({
                   <span className="mt-1 block text-sm text-gray-600">{option.description}</span>
                   <span className="mt-3 flex flex-wrap gap-1.5">
                     {option.extras.map((extra) => (
-                      <Badge key={extra} tone={selected ? 'meadow' : 'neutral'}>
+                      <Chip key={extra} tone={selected ? 'meadow' : 'gold'}>
                         + {extra}
-                      </Badge>
+                      </Chip>
                     ))}
                   </span>
                 </span>

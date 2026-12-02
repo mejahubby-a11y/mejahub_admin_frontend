@@ -1,21 +1,38 @@
 @import 'tailwindcss';
+@import './components/ui/pixel.css';
 
-/* Forest Village Studio — same tokens as the Stitch screens (vault: Projects/mejahub/APP-SCREENS.md). */
+/*
+ * Pixel world of the approved landing and Stitch app screens
+ * (vault: Projects/mejahub/APP-SCREENS.md, «Pixel …» sections).
+ * Old Forest Village names (forest-hover, cream-dark, hairline, font-heading) stay
+ * until every screen is moved to the pixel kit.
+ */
 @theme {
   --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-pixel: 'Press Start 2P', ui-monospace, monospace;
   --font-heading: 'Rubik', 'Manrope', system-ui, sans-serif;
 
   --color-forest: #2f7d32;
   --color-forest-hover: #256728;
   --color-forest-deep: #1b4332;
-  --color-forest-dark: #133024;
+  --color-forest-dark: #10291f;
   --color-meadow: #dcefd2;
   --color-cream: #fff9ee;
-  --color-cream-light: #fffcf7;
+  --color-cream-light: #fffdf6;
   --color-cream-dark: #f4ece0;
+  --color-parchment: #f6ebd3;
   --color-hairline: #cfe2c9;
+  --color-wood: #8a5a2b;
+  --color-wood-light: #c08046;
+  --color-wood-dark: #5b3a1a;
+  --color-sand: #d9c6a0;
+  --color-gold: #f2c14e;
+  --color-gold-soft: #fff1c9;
   --color-terracotta: #c2412d;
-  --color-terracotta-soft: #ffdad6;
+  --color-terracotta-dark: #6e1d10;
+  --color-terracotta-soft: #fde6e1;
+  --color-ink: #2a1d10;
+  --color-muted: #6b5a45;
 }
 
 @layer base {
@@ -28,5 +45,10 @@
   h3,
   h4 {
     @apply font-heading;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
   }
 }

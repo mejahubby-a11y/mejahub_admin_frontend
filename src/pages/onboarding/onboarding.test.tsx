@@ -86,7 +86,7 @@ describe('onboarding', () => {
     expect(
       await screen.findByRole('heading', { name: 'Дома в деревне «Кофе Лил»' })
     ).toBeInTheDocument()
-    expect(screen.getByText('3. Дома')).toHaveAttribute('aria-current', 'step')
+    expect(screen.getByText('3 Дома')).toHaveAttribute('aria-current', 'step')
     const street = screen.getByRole('list', { name: 'Улица деревни' })
     expect(within(street).getByText('Продукты и сроки')).toBeInTheDocument()
     expect(within(street).queryByText('Склад')).toBeNull()

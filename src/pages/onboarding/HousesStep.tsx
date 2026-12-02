@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { CatalogHouse } from '@/api/villages'
-import { Badge, Card, houseArt, Toggle, type BusinessType } from '@/components/ui'
+import { Chip, Card, houseArt, Switch, type BusinessType } from '@/components/ui'
 import { businessTypeOption } from './businessTypes'
 
 function HouseRow({
@@ -17,7 +17,7 @@ function HouseRow({
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-2 font-heading font-bold text-forest-deep">
           {house.title}
-          {house.always && <Badge tone="neutral">База</Badge>}
+          {house.always && <Chip tone="gold">База</Chip>}
         </p>
         <p className="text-sm text-gray-600">{house.description}</p>
       </div>
@@ -26,7 +26,7 @@ function HouseRow({
           🔒
         </span>
       )}
-      <Toggle
+      <Switch
         checked={on}
         disabled={house.always}
         label={house.title}
@@ -85,7 +85,7 @@ export function HousesStep({
 
       <section>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge>Шаг 3 из 3</Badge>
+          <Chip>Шаг 3 из 3</Chip>
           <span className="text-xs text-gray-500">Тип бизнеса: {option.title}</span>
         </div>
         <h1 className="mt-3 mb-3 text-4xl font-bold tracking-tight text-forest-deep">
@@ -108,7 +108,7 @@ export function HousesStep({
         {option.groupTitle && recommended.length > 0 && (
           <>
             <h2 className="mb-3 flex items-center gap-2 font-bold text-forest-deep">
-              {option.groupTitle} <Badge>Рекомендовано</Badge>
+              {option.groupTitle} <Chip>Рекомендовано</Chip>
             </h2>
             <div className="mb-6 space-y-3">
               {recommended.map((house) => (

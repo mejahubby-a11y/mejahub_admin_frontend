@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { useLogin } from '@/api/auth'
+import { returnPath } from '@/lib/returnPath'
 import { AuthFooter } from '@/components/AuthFooter'
 import { Logo } from '@/components/Logo'
 import { art, Button, Card, Field } from '@/components/ui'
@@ -31,8 +32,7 @@ export function LoginPage() {
       { email, password },
       {
         onSuccess: () => {
-          const from = (location.state as { from?: string } | null)?.from
-          navigate(from && from !== '/login' ? from : '/', { replace: true })
+          navigate(returnPath(location.state), { replace: true })
         },
       }
     )
