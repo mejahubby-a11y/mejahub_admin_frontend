@@ -4,7 +4,7 @@ import { useLogout } from '@/api/auth'
 import { useBuildVillage, useHouseCatalog } from '@/api/villages'
 import { AuthFooter } from '@/components/AuthFooter'
 import { LogoMark } from '@/components/Logo'
-import { Badge, Button, Stepper, type BusinessType } from '@/components/ui'
+import { Chip, Button, Stepper, type BusinessType } from '@/components/ui'
 import { errorDetail } from '@/lib/api'
 import { businessTypeOption, extraHousesLabel } from './businessTypes'
 import { HousesStep } from './HousesStep'
@@ -116,11 +116,11 @@ export function OnboardingPage() {
       <div className="border-t border-hairline bg-white px-6 py-4">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           {step === 'village' ? (
-            <Button variant="secondary" onClick={() => navigate('/')}>
+            <Button variant="light" onClick={() => navigate('/')}>
               ← В кабинет
             </Button>
           ) : (
-            <Button variant="secondary" onClick={() => setStep('village')}>
+            <Button variant="light" onClick={() => setStep('village')}>
               ← Назад
             </Button>
           )}
@@ -133,10 +133,10 @@ export function OnboardingPage() {
             {step === 'village' ? (
               <>
                 {type && (
-                  <Badge>
+                  <Chip>
                     Выбрано: {businessTypeOption(type).title}
                     {type !== 'other' && ` · ${extraHousesLabel(extras)}`}
-                  </Badge>
+                  </Chip>
                 )}
                 <Button size="lg" onClick={goNext} disabled={type === null}>
                   Дальше: дома →

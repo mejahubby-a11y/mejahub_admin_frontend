@@ -1,7 +1,8 @@
-import { useEffect, useId, type ReactNode } from 'react'
+import { useEffect, useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import { clsx } from 'clsx'
 
-export function Toggle({
+/** Pixel on/off switch (role="switch"). */
+export function Switch({
   checked,
   onChange,
   label,
@@ -20,18 +21,23 @@ export function Toggle({
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={clsx(
-        'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition disabled:cursor-not-allowed disabled:opacity-60',
-        checked ? 'bg-forest' : 'bg-gray-300'
-      )}
-    >
-      <span
-        className={clsx(
-          'inline-block h-5 w-5 rounded-full bg-white shadow transition',
-          checked ? 'translate-x-5' : 'translate-x-0.5'
-        )}
-      />
-    </button>
+      className="mh-switch"
+    />
+  )
+}
+
+export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+  /** Text next to the box; may contain links. */
+  children: ReactNode
+}
+
+/** Pixel checkbox with a label: «Запомнить меня», accepting the rules. */
+export function Checkbox({ children, className, ...rest }: CheckboxProps) {
+  return (
+    <label className={clsx('mh-check', className)}>
+      <input type="checkbox" {...rest} />
+      <span>{children}</span>
+    </label>
   )
 }
 
@@ -53,56 +59,52 @@ export function Tabs<K extends string>({
   label: string
 }) {
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 border-b border-hairline">
-      {items.map((item) => {
-        const active = item.key === value
-        return (
-          <button
-            key={item.key}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            onClick={() => onChange(item.key)}
-            className={clsx(
-              '-mb-px flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition',
-              active
-                ? 'border-forest text-forest-deep'
-                : 'border-transparent text-gray-500 hover:text-forest-deep'
-            )}
-          >
-            {item.label}
-            {item.count !== undefined && (
-              <span className="rounded-full bg-meadow px-2 text-xs text-forest-deep">
-                {item.count}
-              </span>
-            )}
-          </button>
-        )
-      })}
+    <div role="tablist" aria-label={label} className="mh-tabs">
+      {items.map((item) => (
+        <button
+          key={item.key}
+          type="button"
+          role="tab"
+          aria-selected={item.key === value}
+          onClick={() => onChange(item.key)}
+          className="mh-tab"
+        >
+          {item.label}
+          {item.count !== undefined && <span className="mh-chip mh-chip--gold">{item.count}</span>}
+        </button>
+      ))}
     </div>
   )
 }
 
-/** Onboarding progress: «1. Аккаунт ✓ — 2. Деревня ✓ — 3. Дома». */
-export function Stepper({ steps, current }: { steps: string[]; current: number }) {
+/**
+ * Registration / onboarding progress: «1 Аккаунт ✓ — 2 Деревня — 3 Дома».
+ * tone="wood" is for the wooden header bar.
+ */
+export function Stepper({
+  steps,
+  current,
+  tone = 'paper',
+  label = 'Шаги',
+}: {
+  steps: string[]
+  current: number
+  tone?: 'paper' | 'wood'
+  label?: string
+}) {
   return (
-    <ol className="flex flex-wrap items-center gap-2 text-sm">
+    <ol aria-label={label} className={clsx('mh-stepper', tone === 'wood' && 'mh-stepper--wood')}>
       {steps.map((step, index) => {
         const done = index < current
         const active = index === current
         return (
-          <li key={step} className="flex items-center gap-2">
-            {index > 0 && <span aria-hidden="true" className="h-px w-6 bg-hairline" />}
+          <li key={step}>
+            {index > 0 && <span aria-hidden="true" className="mh-stepper-line" />}
             <span
               aria-current={active ? 'step' : undefined}
-              className={clsx(
-                'rounded-full px-3 py-1 font-semibold',
-                active && 'bg-forest text-white',
-                done && 'bg-meadow text-forest-deep',
-                !active && !done && 'bg-cream-dark text-gray-500'
-              )}
+              className={clsx('mh-step', done && 'mh-step--done', active && 'mh-step--on')}
             >
-              {index + 1}. {step}
+              {index + 1} {step}
               {done && ' ✓'}
             </span>
           </li>
@@ -142,30 +144,28 @@ export function Drawer({
     <div className="fixed inset-0 z-40 flex justify-end">
       <div
         data-testid="drawer-backdrop"
-        className="absolute inset-0 bg-forest-dark/30"
+        className="absolute inset-0 bg-forest-dark/45"
         onClick={onClose}
       />
       <aside
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative flex h-full w-full max-w-[420px] flex-col bg-white shadow-xl"
+        className="mh-drawer relative flex h-full w-full max-w-[420px] flex-col"
       >
-        <header className="flex items-center justify-between border-b border-hairline px-6 py-4">
-          <h2 id={titleId} className="text-lg font-bold text-forest-deep">
-            {title}
-          </h2>
+        <header className="mh-drawer-head flex items-center justify-between gap-3 px-6 py-4">
+          <h2 id={titleId}>{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Закрыть"
-            className="rounded-lg px-2 py-1 text-gray-500 hover:bg-cream hover:text-forest-deep"
+            className="mh-elder-close static shrink-0"
           >
             ✕
           </button>
         </header>
         <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <footer className="border-t border-hairline px-6 py-4">{footer}</footer>}
+        {footer && <footer className="mh-drawer-foot px-6 py-4">{footer}</footer>}
       </aside>
     </div>
   )

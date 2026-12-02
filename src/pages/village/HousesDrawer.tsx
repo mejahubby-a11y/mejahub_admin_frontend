@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useHouseCatalog, useSaveHouses, type House, type Village } from '@/api/villages'
-import { Badge, Button, Card, Drawer, houseArt, Toggle } from '@/components/ui'
+import { Chip, Button, Card, Drawer, houseArt, Switch } from '@/components/ui'
 import { errorDetail } from '@/lib/api'
 
 /** Owner turns houses on and off after onboarding. Always-on houses stay locked. */
@@ -47,7 +47,7 @@ export function HousesDrawer({
               {errorDetail(save.error, 'Не удалось сохранить дома. Попробуйте ещё раз.')}
             </span>
           )}
-          <Button variant="secondary" onClick={close}>
+          <Button variant="light" onClick={close}>
             Отмена
           </Button>
           <Button onClick={onSave} loading={save.isPending} disabled={draft === null}>
@@ -72,12 +72,12 @@ export function HousesDrawer({
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-2 font-heading font-bold text-forest-deep">
                     {house.title}
-                    {house.always && <Badge tone="neutral">База</Badge>}
-                    {!house.always && house.recommended && <Badge>Рекомендовано</Badge>}
+                    {house.always && <Chip tone="gold">База</Chip>}
+                    {!house.always && house.recommended && <Chip>Рекомендовано</Chip>}
                   </p>
                   <p className="text-xs text-gray-600">{house.description}</p>
                 </div>
-                <Toggle
+                <Switch
                   checked={house.always || enabled.has(house.key)}
                   disabled={house.always}
                   label={house.title}

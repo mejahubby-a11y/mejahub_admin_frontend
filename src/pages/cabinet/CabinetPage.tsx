@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useLogout } from '@/api/auth'
 import { useVillageHouses, useVillages, type Village } from '@/api/villages'
 import { Logo } from '@/components/Logo'
-import { art, Avatar, Badge, Button, businessArt, Card, EmptyState } from '@/components/ui'
+import { art, Avatar, Chip, Button, businessArt, Card, EmptyState } from '@/components/ui'
 import { useCurrentUser } from '@/lib/currentUser'
 import { greeting, plural } from '@/lib/plural'
 import { businessTypeOption } from '@/pages/onboarding/businessTypes'
@@ -23,7 +23,7 @@ function VillageHouses({ villageId }: { villageId: string }) {
     <ul aria-label="Рабочие дома" className="flex min-h-14 flex-wrap content-start gap-1.5">
       {houses.map((house) => (
         <li key={house.key}>
-          <Badge tone={house.always ? 'neutral' : 'meadow'}>{house.title}</Badge>
+          <Chip tone={house.always ? 'gold' : 'meadow'}>{house.title}</Chip>
         </li>
       ))}
     </ul>
@@ -36,8 +36,8 @@ function VillageCard({ village }: { village: Village }) {
   return (
     <Card className="flex flex-col overflow-hidden border-t-4 border-t-forest p-5">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Badge>{type.title}</Badge>
-        {role && <Badge tone="neutral">{role}</Badge>}
+        <Chip>{type.title}</Chip>
+        {role && <Chip tone="gold">{role}</Chip>}
       </div>
       <h3 className="text-xl font-bold text-forest-deep">{village.name}</h3>
       <p className="mb-3 h-5 text-sm text-gray-500">{village.city}</p>
@@ -120,7 +120,7 @@ export function CabinetPage() {
       <main className="mx-auto grid max-w-6xl gap-8 px-6 pb-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <section>
           <h2 className="mb-4 flex items-center gap-2 text-2xl font-bold text-forest-deep">
-            Ваши деревни {count > 0 && <Badge>{count}</Badge>}
+            Ваши деревни {count > 0 && <Chip>{count}</Chip>}
           </h2>
 
           {villages.isPending && (
