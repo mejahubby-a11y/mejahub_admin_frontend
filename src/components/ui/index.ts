@@ -22,5 +22,5 @@ export {
 } from './Controls'
 export { ElderSays, type ElderSaysProps } from './ElderSays'
 export { Signboard } from './Signboard'
-export { art, businessArt, houseArt, type BusinessType } from './art'
+export { art, type BusinessType } from './art'
 export { hasHouseSprite, houseSprite, pixelArt, villageSprite } from './pixelArt'

@@ -4,8 +4,10 @@ import { describe, expect, it } from 'vitest'
 import { SESSION_EXPIRED_EVENT } from '@/lib/api'
 import { mockApi, renderRoute, USER } from '@/test/utils'
 
-describe('cabinet and guards', () => {
-  it('redirects a guest from the cabinet to login', async () => {
+const HOME = { name: 'Админка MejaHub' }
+
+describe('admin home and guards', () => {
+  it('redirects a guest to login', async () => {
     mockApi({ 'GET /api/v1/auth/me': [401] })
     const { router } = renderRoute('/')
 
@@ -18,7 +20,7 @@ describe('cabinet and guards', () => {
     mockApi({ 'GET /api/v1/auth/me': [200, USER] })
     renderRoute('/')
     expect(screen.getByRole('status')).toHaveTextContent('Загрузка')
-    expect(await screen.findByRole('heading', { name: /Ваши деревни/ })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', HOME)).toBeInTheDocument()
   })
 
   it('shows a server error instead of bouncing to login', async () => {
@@ -27,7 +29,7 @@ describe('cabinet and guards', () => {
     expect(await screen.findByText(/Не удалось связаться с сервером/)).toBeInTheDocument()
   })
 
-  it('shows the user, the empty state and logs out', async () => {
+  it('shows the user, the coming sections and logs out', async () => {
     const { calls } = mockApi({
       'GET /api/v1/auth/me': [200, USER],
       'POST /api/v1/auth/logout': [204],
@@ -35,8 +37,10 @@ describe('cabinet and guards', () => {
     const { router } = renderRoute('/')
 
     expect(await screen.findByText('Денис Гришанков')).toBeInTheDocument()
+    expect(screen.getByText('owner@example.com')).toBeInTheDocument()
     expect(screen.getByText('ДГ')).toBeInTheDocument()
-    expect(await screen.findByText('Здесь пока пусто')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Бизнесы' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Подписки' })).toBeInTheDocument()
 
     await userEvent.setup().click(screen.getByRole('button', { name: 'Выйти' }))
 
@@ -44,7 +48,7 @@ describe('cabinet and guards', () => {
     expect(calls).toContain('POST /api/v1/auth/logout')
   })
 
-  it('uses email initials when the user has no name', async () => {
+  it('uses the email when the user has no name', async () => {
     mockApi({ 'GET /api/v1/auth/me': [200, { ...USER, name: '' }] })
     renderRoute('/')
     expect(await screen.findByText('OW')).toBeInTheDocument()
@@ -54,14 +58,14 @@ describe('cabinet and guards', () => {
   it('sends a signed-in user away from /login', async () => {
     mockApi({ 'GET /api/v1/auth/me': [200, USER] })
     const { router } = renderRoute('/login')
-    expect(await screen.findByRole('heading', { name: /Ваши деревни/ })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', HOME)).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/')
   })
 
   it('goes back to login when the API reports an expired session', async () => {
     mockApi({ 'GET /api/v1/auth/me': [200, USER] })
     const { router } = renderRoute('/')
-    await screen.findByRole('heading', { name: /Ваши деревни/ })
+    await screen.findByRole('heading', HOME)
 
     act(() => {
       window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT))
@@ -70,7 +74,7 @@ describe('cabinet and guards', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
   })
 
-  it('renders 404 for unknown pages', async () => {
+  it('renders 404 for unknown pages', () => {
     renderRoute('/nope')
     expect(screen.getByRole('heading', { name: 'Такой страницы нет' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'В кабинет' })).toHaveAttribute('href', '/')
