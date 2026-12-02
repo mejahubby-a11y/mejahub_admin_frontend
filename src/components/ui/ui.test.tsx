@@ -6,7 +6,6 @@ import { Logo, LogoMark } from '@/components/Logo'
 import {
   art,
   Avatar,
-  businessArt,
   Button,
   buttonClass,
   Card,
@@ -17,7 +16,6 @@ import {
   EmptyState,
   Field,
   hasHouseSprite,
-  houseArt,
   houseSprite,
   initials,
   PasswordField,
@@ -418,13 +416,6 @@ describe('ElderSays', () => {
 })
 
 describe('art', () => {
-  it('maps business types and houses, with a fallback house', () => {
-    expect(businessArt.food).not.toBe(businessArt.shop)
-    expect(businessArt.other).toBe(art.meadow)
-    expect(houseArt('orders')).not.toBe(houseArt('cash'))
-    expect(houseArt('shipments')).toBe(houseArt('catalog'))
-  })
-
   it('pixel sprites: villages per type, houses with a construction-site fallback', () => {
     expect(new Set(Object.values(villageSprite)).size).toBe(5)
     expect(houseSprite('recipes')).not.toBe(houseSprite('pantry'))

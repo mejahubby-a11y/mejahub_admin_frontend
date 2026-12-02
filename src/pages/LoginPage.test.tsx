@@ -26,7 +26,7 @@ describe('LoginPage', () => {
     expect(screen.getByText(`© ${new Date().getFullYear()} MejaHub`)).toBeInTheDocument()
   })
 
-  it('signs in and opens the cabinet', async () => {
+  it('signs in and opens the admin home', async () => {
     const { calls } = mockApi({
       'GET /api/v1/auth/me': [401],
       'POST /api/v1/auth/login': [200, USER],
@@ -35,7 +35,7 @@ describe('LoginPage', () => {
 
     await fillAndSubmit()
 
-    expect(await screen.findByRole('heading', { name: /Ваши деревни/ })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Админка MejaHub' })).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/')
     expect(calls).toContain('POST /api/v1/auth/login')
   })
@@ -101,6 +101,6 @@ describe('LoginPage', () => {
     const button = await screen.findByRole('button', { name: 'Входим…' })
     expect(button).toBeDisabled()
     finish([200, USER])
-    expect(await screen.findByRole('heading', { name: /Ваши деревни/ })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Админка MejaHub' })).toBeInTheDocument()
   })
 })

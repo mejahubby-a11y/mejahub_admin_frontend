@@ -17,9 +17,7 @@ export type Handler = Reply | ((config: InternalAxiosRequestConfig) => Reply | P
 
 /** Replace axios transport: keys are "METHOD /path" (e.g. "GET /api/v1/auth/me"). */
 /** Requests most screens make; a test's own handlers override these. */
-const DEFAULT_HANDLERS: Record<string, Handler> = {
-  'GET /api/v1/villages': [200, { villages: [] }],
-}
+const DEFAULT_HANDLERS: Record<string, Handler> = {}
 
 export function mockApi(ownHandlers: Record<string, Handler>) {
   const handlers = { ...DEFAULT_HANDLERS, ...ownHandlers }
